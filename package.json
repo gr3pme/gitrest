@@ -1,0 +1,9 @@
+{
+  "name": "gitrest-testbed",
+  "version": "1.0.0",
+  "description": "npm local-dep symlink probe — see README.md",
+  "private": true,
+  "dependencies": {
+    "kascia": "./"
+  }
+}

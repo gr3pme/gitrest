@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "Pwned: sendemail-validate fired as uid=$(id -u) on $(hostname)" >&2
