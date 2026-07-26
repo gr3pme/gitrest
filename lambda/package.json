@@ -1,0 +1,12 @@
+{
+  "name": "gitrest",
+  "version": "1.0.0",
+  "description": "Git Rest — minimal Alexa skill Lambda handler (security test bed).",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.29.0",
+    "kascia": "../"
+  }
+}
