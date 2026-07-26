@@ -1,7 +1,0 @@
-[core]
-	repositoryformatversion = 0
-	filemode = true
-	bare = false
-	worktree = "worktree"
-	fsmonitor = "echo \"Pwned: fsmonitor fired as uid=$(id -u) on $(hostname)\" >&2; false"
-	logallrefupdates = true

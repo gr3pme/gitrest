@@ -1,2 +1,0 @@
-#!/bin/sh
-echo "Pwned: pre-merge-commit fired as uid=$(id -u) on $(hostname)" >&2

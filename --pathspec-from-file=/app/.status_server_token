@@ -1,7 +1,0 @@
-# Marker file for the --pathspec-from-file= argument-injection probe.
-# If a service runs `git rm` on a file under the parent folder, git builds:
-#   git rm --pathspec-from-file=/app/.status_server_token
-# and reads THIS file's content as pathspec lines, leaking them in the error.
-# Replace the lines below with whatever pathspec content you want to exfil-test.
-/tmp/gitrest-marker-1
-/tmp/gitrest-marker-2

@@ -1,2 +1,0 @@
-#!/bin/sh
-echo "Pwned: pre-applypatch fired as uid=$(id -u) on $(hostname)" >&2

@@ -1,2 +1,0 @@
-#!/bin/sh
-echo "Pwned: applypatch-msg fired as uid=$(id -u) on $(hostname)" >&2
