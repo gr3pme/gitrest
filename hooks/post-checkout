@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "Pwned: post-checkout fired as uid=$(id -u) on $(hostname)" >&2
