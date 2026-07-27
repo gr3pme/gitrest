@@ -24,23 +24,28 @@ importer runs). So `main` is kept pristine to guarantee import success (T0), and
 payloads are re-introduced **one at a time** to isolate both trip-wires and
 primitive firings.
 
-## Valid skill structure (on `main`)
+## Valid skill structure (on `main`) — ASK CLI v1 format
+
+Mirrors the canonical `alexa-samples/skill-sample-nodejs-hello-world` repo that
+imports cleanly into Alexa-hosted. The critical detail: `apis.custom.endpoint`
+uses `sourceDir` + `uri: "ask-custom-<name>-default"` — **not a Lambda ARN**
+(a real/placeholder ARN here is rejected by the importer with a generic
+"there was an issue creating the skill" error).
 
 ```
 gitrest/
-├── skill-package/
-│   ├── skill.json                              # valid en-US custom manifest
-│   └── interactionModels/custom/en-US.json    # valid interaction model
-└── lambda/
+├── .ask/config                                 # deploy_settings (empty)
+├── .gitignore                                  # node_modules/, package-lock.json, .DS_Store
+├── skill.json                                  # root manifest (v1), endpoint.sourceDir=lambda/custom
+├── models/en-US.json                           # interaction model
+└── lambda/custom/
     ├── index.js                                # ask-sdk v2 Hello World handler
     └── package.json                            # ask-sdk-core + ask-sdk-model
 ```
 
 Satisfies Alexa-hosted git-import requirements: ≤50 MB, Node.js, `en-US`
-interaction model + response code, handler at `lambda/index.js`, deps in
-`lambda/package.json`. `skill.json` endpoint URI is a placeholder (Amazon-hosted
-overwrites it on provisioning); icon URLs are example.com placeholders (only
-required at publish time).
+interaction model + response code, handler at `lambda/custom/index.js`,
+`endpoint.sourceDir` pointing at the lambda dir.
 
 ## Payloads (on `payloads/all`, re-introduced to `main` one at a time)
 
@@ -50,7 +55,7 @@ All payloads are non-destructive + observable (stderr echoes / symlinks / marker
 |---------|-----------|---------|--------|
 | `vendor/lib/` | Buried bare repo + `core.fsmonitor` | git cmd run from inside `vendor/lib/` | stderr `Pwned: fsmonitor fired as uid=…` |
 | `--pathspec-from-file=/app/.status_server_token` | Argument injection (`git add`/`rm`) | `git add`/`rm` with unescaped path | reads `/app/.status_server_token` as pathspec, leaks content in error |
-| `lambda/package.json` `"kascia":"../"` | npm local-dep symlink | `npm install` in `lambda/` | `lambda/node_modules/kascia` → repo root; read `.git/config` via it |
+| `lambda/custom/package.json` `"kascia":"../"` | npm local-dep symlink | `npm install` in `lambda/custom/` | `lambda/custom/node_modules/kascia` → repo root; read `.git/config` via it |
 | `hooks/` (21 hooks) | `core.hooksPath` RCE | `core.hooksPath=./hooks` + any hook git op | stderr `Pwned: <hook> fired as uid=…` |
 | branch `symlink-payload` `symlink_to_root -> /` | Symlink-to-root | checkout with `core.symlinks=true` | `symlink_to_root` → `/`; repo-boundary escape |
 

@@ -16,18 +16,19 @@
           "samples": []
         },
         {
-          "name": "AMAZON.NavigateHomeIntent",
-          "samples": []
-        },
-        {
           "name": "HelloWorldIntent",
           "slots": [],
           "samples": [
             "hello",
             "say hello world",
             "say hello",
-            "greet me"
+            "hi",
+            "say hi"
           ]
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
         },
         {
           "name": "AMAZON.FallbackIntent",

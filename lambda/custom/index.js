@@ -2,8 +2,8 @@
 /* eslint-disable  no-console */
 
 // Git Rest — minimal Alexa Hello World handler (ask-sdk v2).
-// This file exists so the repo parses as a valid Alexa-hosted skill package.
-// The Lambda handler is intentionally trivial and side-effect free.
+// Intentionally trivial and side-effect free so the repo parses as a valid
+// Alexa-hosted (Node.js) skill. See README for the research context.
 
 const Alexa = require('ask-sdk-core');
 

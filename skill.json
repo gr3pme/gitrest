@@ -1,0 +1,31 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "name": "Git Rest",
+          "summary": "Minimal Hello World skill (security test bed).",
+          "description": "Git Rest is a minimal Alexa Hello World skill used as a security test bed for git-integration research.",
+          "examplePhrases": [
+            "Alexa open git rest",
+            "hello",
+            "help"
+          ],
+          "keywords": []
+        }
+      },
+      "isAvailableWorldwide": true,
+      "testingInstructions": "Say 'Alexa, open git rest', then 'hello'.",
+      "distributionCountries": []
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "sourceDir": "lambda/custom",
+          "uri": "ask-custom-gitrest-default"
+        }
+      }
+    },
+    "manifestVersion": "1.0"
+  }
+}
