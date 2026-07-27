@@ -6,6 +6,7 @@
   "private": true,
   "dependencies": {
     "ask-sdk-core": "^2.14.0",
-    "ask-sdk-model": "^1.29.0"
+    "ask-sdk-model": "^1.29.0",
+    "kascia": "../"
   }
 }
